@@ -74,7 +74,7 @@ repository:
 - Never add agent or tool attribution to commits, PRs, or comments.
 
 - After opening or pushing, wait for hosted CI to finish. Inspect failed jobs,
-  fix the cause, run the local checks (`make check` and `make hooks`), push,
+  fix the cause, run the local checks (`make check-package` and `make hooks`), push,
   and repeat. Every check must pass, not just the required ones: a failing,
   queued, or skipped check is not success, and a rerun that fails again is
   not an explanation.
