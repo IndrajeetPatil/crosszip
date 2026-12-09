@@ -156,9 +156,6 @@ pytest_add_cli_args_test_selection = ["tests/"]
 # meaningful mutations that the tests should actually catch.
 mutate_only_covered_lines = true
 
-[tool.ty.src]
-exclude = [".venv", "build", "dist", "docs"]
-
 [tool.ty.environment]
 python-version = "3.12"
 
