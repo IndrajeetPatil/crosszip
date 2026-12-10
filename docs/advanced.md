@@ -127,7 +127,7 @@ Two materialization points occur:
 
 The total number of combinations follows the formula:
 
-```
+```text
 total_combinations = N₁ × N₂ × … × Nₖ
 ```
 

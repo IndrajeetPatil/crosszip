@@ -1,6 +1,7 @@
 # Agent Instructions
 
 ## Single-source docs
+
 - `README.md` is also the documentation homepage: `docs/index.md` only
   includes it via `--8<--`, so edit `README.md`, never `docs/index.md`. Its
   Python examples run in `tests/test_readme.py`, which compares each one's
@@ -12,6 +13,7 @@
   each bullet stands apart from the next.
 
 ## Tooling
+
 - Use `uv` for environments and dependencies, not `pip`, `pipenv` or `poetry`,
   and never edit `uv.lock` by hand.
 - Use the `Makefile` targets rather than calling the tools directly. `make
@@ -21,6 +23,7 @@
 - If `pyrefly` and `ty` disagree on an issue, `ty` wins.
 
 ## Checks
+
 - `make check-package` (tests with 100% coverage, QA, build) and
   `make hooks` (`prek` hooks from `prek.toml`) must pass before committing.
 
@@ -40,10 +43,12 @@
   `README.md`.
 
 ## Release Process
+
 To create a new release, follow `.github/prompts/create-release.md` (it covers
 the code-scanning alert check).
 
 ## Agent Skills
+
 Skills live in `.agents/skills/<name>/SKILL.md`. Load one before its task:
 
 | Skill | Load before |
