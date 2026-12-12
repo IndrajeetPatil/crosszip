@@ -7,6 +7,7 @@
   Python examples run in `tests/test_readme.py`, which compares each one's
   output with the fenced block after its `<!--pytest-codeblocks:expected-output-->`
   marker; update that block when a code change alters the output.
+
 - `CHANGELOG.md` is also the documentation changelog page: `docs/changelog.md`
   only includes it via `--8<--`, so edit `CHANGELOG.md`, never
   `docs/changelog.md`. Separate two changelog entries with a blank line, so
@@ -14,12 +15,15 @@
 
 ## Tooling
 
-- Use `uv` for environments and dependencies, not `pip`, `pipenv` or `poetry`,
+- Use `uv` for environments and dependencies, not `pip`, `pipenv`, or `poetry`,
   and never edit `uv.lock` by hand.
+
 - Use the `Makefile` targets rather than calling the tools directly. `make
   format` applies Ruff's `missing-trailing-comma` fix before `ruff format`,
   so a bare `ruff format` collapses intentional multiline layouts.
+
 - To upgrade dependencies and hooks, follow `.github/prompts/update-deps.md`.
+
 - If `pyrefly` and `ty` disagree on an issue, `ty` wins.
 
 ## Checks
@@ -58,15 +62,12 @@ Skills live in `.agents/skills/<name>/SKILL.md`. Load one before its task:
 ## Learn from mistakes
 
 When a check fails, a reviewer raises a finding, or you notice a mistake in
-your own work, fix it, then ask what led you to it. If `AGENTS.md`, a skill,
-its scripts or templates, a prompt, or a doc gave missing, ambiguous, or
-wrong guidance, correct that guidance in the same pull request, stating the
-general rule rather than the incident. Never weaken a quality gate instead.
+your own work, fix it. If `AGENTS.md`, a skill, a prompt, or a doc gave
+missing, ambiguous, or wrong guidance, correct that guidance in the same pull
+request, stating the general rule rather than the incident. Never weaken a
+quality gate instead.
 
 ## Pull requests
-
-Follow these rules without relying on any instructions outside this
-repository:
 
 - Write every commit message and PR title as a Conventional Commit,
   `type(scope): description`, lowercase and imperative, with an allowed type
@@ -79,10 +80,9 @@ repository:
 - Never add agent or tool attribution to commits, PRs, or comments.
 
 - After opening or pushing, wait for hosted CI to finish. Inspect failed jobs,
-  fix the cause, run the local checks (`make check-package` and `make hooks`), push,
-  and repeat. Every check must pass, not just the required ones: a failing,
-  queued, or skipped check is not success, and a rerun that fails again is
-  not an explanation.
+  fix the cause, run the local checks, push, and repeat. Every check must pass,
+  not just the required ones: a failing, queued, or skipped check is not
+  success, and a rerun that fails again is not an explanation.
 
 - If an automatic AI review (Codex, for the owner) runs on the PR, wait for
   its result instead of requesting one. Fix merited findings, reply to and
@@ -96,9 +96,8 @@ repository:
   reviewer or silence counts as approval. Once usage refreshes, comment
   `@codex review` once; only this case needs the comment.
 
-- Once every check passes and the review gate is met, squash-merge, then
-  verify the merged state. Recheck the head, threads, and checks immediately
-  before merging, and never bypass branch protections. A CodSpeed regression
+- Recheck the current head, review threads, and checks immediately before
+  squash-merging, and never bypass branch protections. A CodSpeed regression
   blocks merging until it is investigated, and acknowledged in CodSpeed only
   when intentional or shown to be unrelated to the change.
 
