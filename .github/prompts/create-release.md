@@ -46,7 +46,7 @@ from the developer's machine.
    (`gh api repos/IndrajeetPatil/crosszip/code-scanning/alerts`). Fix legitimate
    findings before release, or dismiss alerts only when repository evidence
    supports the documented reason (`false positive`, `won't fix`, or
-   `used in tests`; see `AGENTS.md` for reusable-workflow pinning alerts) via
+   `used in tests`) via
    `gh api -X PATCH repos/IndrajeetPatil/crosszip/code-scanning/alerts/<number> -f state=dismissed -f dismissed_reason="..."`.
 
 ## Validate and merge the release pull request
