@@ -32,7 +32,7 @@ def test_readme_has_python_examples() -> None:
 def test_readme_example(example: CodeBlock, capsys: pytest.CaptureFixture[str]) -> None:
     expected = example.expected_output
     assert expected is not None, "README example has no expected-output block"
-    exec(example.code, {"__name__": "__main__"})  # ruff: ignore[exec-builtin] - trusted repo file
+    exec(example.code, {"__name__": "__main__"})  # ruff: ignore[exec] - trusted repo file
     # ``print()`` ends in a newline that a fenced block does not keep, so
     # trailing newlines are not part of the comparison.
     assert capsys.readouterr().out.rstrip("\n") == expected.rstrip("\n")
