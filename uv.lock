@@ -163,6 +163,14 @@ dev = [
     { name = "unref" },
     { name = "zensical" },
 ]
+test = [
+    { name = "pytest" },
+    { name = "pytest-codeblocks" },
+    { name = "pytest-codspeed" },
+    { name = "pytest-cov" },
+    { name = "pytest-random-order" },
+    { name = "pytest-snapshot" },
+]
 
 [package.metadata]
 requires-dist = [{ name = "pytest", specifier = ">=9.2.0" }]
@@ -185,6 +193,14 @@ dev = [
     { name = "ty", specifier = ">=1.4.0" },
     { name = "unref", specifier = ">=0.7.2" },
     { name = "zensical", specifier = ">=0.1.6" },
+]
+test = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-codeblocks", specifier = ">=0.18.0" },
+    { name = "pytest-codspeed", specifier = "==5.0.4" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "pytest-random-order", specifier = ">=1.2.0" },
+    { name = "pytest-snapshot", specifier = ">=0.9.0" },
 ]
 
 [[package]]
