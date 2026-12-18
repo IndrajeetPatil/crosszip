@@ -97,4 +97,4 @@ By contributing to this project, you agree to abide by its terms.
 
 ## Acknowledgements
 
-Hex sticker font is `Rubik`, and the image is taken from icon made by Freepik and available at flaticon.com.
+Hex sticker fonts are `Rubik` and `Aller`, and the artwork uses an icon by Freepik from [Flaticon](https://www.flaticon.com/).
