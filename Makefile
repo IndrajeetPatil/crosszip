@@ -30,6 +30,7 @@ lint:
 
 typecheck:
 	uv run ty check
+	uv check --preview-features check-command --script hextools/sticker.py
 
 typecoverage:
 	uv run pyrefly coverage check --fail-under 100 --strict
@@ -103,7 +104,7 @@ help:
 	@printf "$(GREEN) Code Quality:$(NC)\n"
 	@printf "    $(RED)format$(NC)        - Format code using ruff\n"
 	@printf "    $(RED)lint$(NC)          - Lint code with ruff and fix issues\n"
-	@printf "    $(RED)typecheck$(NC)     - Run type checking with ty\n"
+	@printf "    $(RED)typecheck$(NC)     - Run type checking with ty and uv\n"
 	@printf "    $(RED)typecoverage$(NC)  - Enforce 100%% strict type coverage with pyrefly\n"
 	@printf "    $(RED)audit$(NC)         - Audit prod dependencies for vulnerabilities\n"
 	@printf "    $(RED)deadcode$(NC)      - Check for dead code with unref\n"
