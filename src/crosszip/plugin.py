@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from .exceptions import (
+from crosszip.exceptions import (
     PARAMS_COUNT_MISMATCH_ERROR,
     PARAMS_NAME_TYPE_ERROR,
     PARAMS_REQUIRED_ERROR,
