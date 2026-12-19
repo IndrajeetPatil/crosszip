@@ -3,65 +3,131 @@ name = "crosszip"
 version = "1.5.1"
 description = "Apply a given function to all combinations of elements from multiple iterables"
 readme = "README.md"
-authors = [
-    { name = "Indrajeet Patil", email = "patilindrajeet.science@gmail.com" }
-]
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE.md"]
+authors = [
+  { name = "Indrajeet Patil", email = "patilindrajeet.science@gmail.com" },
+]
 keywords = ["iterables"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Developers",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
-    "Programming Language :: Python :: 3 :: Only",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "pytest>=9.2.0",
+  "pytest>=9.2.0",
 ]
 
 [project.urls]
-Homepage = "https://github.com/IndrajeetPatil/crosszip"
-Documentation = "https://www.indrapatil.com/crosszip/"
-Repository = "https://github.com/IndrajeetPatil/crosszip"
-Issues = "https://github.com/IndrajeetPatil/crosszip/issues"
 Changelog = "https://github.com/IndrajeetPatil/crosszip/blob/main/CHANGELOG.md"
+Documentation = "https://www.indrapatil.com/crosszip/"
+Homepage = "https://github.com/IndrajeetPatil/crosszip"
+Issues = "https://github.com/IndrajeetPatil/crosszip/issues"
+Repository = "https://github.com/IndrajeetPatil/crosszip"
 
 [project.entry-points.pytest11]
 crosszip_parametrize = "crosszip.plugin"
 
 [dependency-groups]
 dev = [
-    { include-group = "test" },
-    "coverage>=7.18.0",
-    "deptry>=0.25.1",
-    "mkdocstrings-python>=2.0.11",
-    "mutmut>=3.10.0",
-    "prek>=0.6.1",
-    "pyrefly>=1.5.3",
-    "ruff>=0.17.7",
-    "ty>=1.4.0",
-    "unref>=0.7.2",
-    "zensical>=0.1.6",
+  "coverage>=7.18.0",
+  "deptry>=0.25.1",
+  "mkdocstrings-python>=2.0.11",
+  "mutmut>=3.10.0",
+  "prek>=0.6.1",
+  "pyrefly>=1.5.3",
+  "ruff>=0.17.7",
+  "ty>=1.4.0",
+  "unref>=0.7.2",
+  "zensical>=0.1.6",
+  { include-group = "test" },
 ]
 test = [
-    "pytest>=9.2.0",
-    "pytest-codeblocks>=0.18.0",
-    "pytest-codspeed==5.0.4",
-    "pytest-cov>=7.1.0",
-    "pytest-random-order>=1.2.0",
-    "pytest-snapshot>=0.9.0",
+  "pytest>=9.2.0",
+  "pytest-codeblocks>=0.18.0",
+  "pytest-codspeed==5.0.4",
+  "pytest-cov>=7.1.0",
+  "pytest-random-order>=1.2.0",
+  "pytest-snapshot>=0.9.0",
 ]
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14"]
 build-backend = "uv_build"
+
+[tool.coverage.run]
+branch = true
+source = ["crosszip"]
+
+[tool.coverage.report]
+fail_under = 100
+precision = 2
+format = "markdown"
+sort = "-Cover"
+show_missing = true
+skip_empty = true
+
+[tool.deptry]
+known_first_party = ["crosszip"]
+
+[tool.mutmut]
+source_paths = ["src/crosszip/"]
+# tests/test_readme.py runs the examples in README.md.
+also_copy = ["README.md"]
+pytest_add_cli_args_test_selection = ["tests/"]
+# Only mutate lines exercised by the test suite so mutmut concentrates on
+# meaningful mutations that the tests should actually catch.
+mutate_only_covered_lines = true
+
+[tool.pyrefly]
+# See [tool.ty.src].
+project-excludes = ["hextools/"]
+
+[tool.pytest]
+addopts = [
+  # show extra test summary info for everything
+  "-ra",
+  # include more verbose output
+  "--verbose",
+  # using pytest-random-order plugin option
+  "--random-order",
+  # isolate test discovery and execution without altering sys.path
+  "--import-mode=importlib",
+]
+collect_imported_tests = false
+empty_parameter_set_mark = "fail_at_collect"
+filterwarnings = ["error"]
+minversion = "9.2"
+python_files = [
+  "test-*.py",
+  "test.py",
+  "test_*.py",
+  "tests.py",
+]
+required_plugins = [
+  "pytest-codspeed",
+  "pytest-cov",
+  "pytest-random-order",
+  "pytest-snapshot",
+  "pytest_codeblocks",
+]
+# Strict mode enables strict_config, strict_markers, strict_parametrization_ids,
+# and strict_xfail, plus any strictness options future pytest releases add. uv.lock
+# pins pytest, so new options only arrive through a reviewed dependency update.
+strict = true
+strict_config = true
+strict_markers = true
+strict_parametrization_ids = true
+strict_xfail = true
+testpaths = ["tests"]
 
 [tool.ruff]
 fix = true
@@ -73,19 +139,19 @@ unsafe-fixes = true
 # `make format` applies its fixes before the formatter can collapse those lines.
 select = ["ALL"]
 ignore = [
-    # Mutually exclusive with D211 and D212, respectively.
-    "incorrect-blank-line-before-class-docstring",
-    "multiline-docstring-summary-on-first-line",
-    # This project uses a repository-level LICENSE instead of per-file notices.
-    "CPY",
+  # Mutually exclusive with D211 and D212, respectively.
+  "incorrect-blank-line-before-class-docstring",
+  "multiline-docstring-summary-on-first-line",
+  # This project uses a repository-level LICENSE instead of per-file notices.
+  "CPY",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
-    # docstring requirements
-    "D",
-    # tests can have asserts
-    "assert",
+  # docstring requirements
+  "D",
+  # tests can have asserts
+  "assert",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -104,60 +170,6 @@ strict = true
 [tool.ruff.format]
 preview = true
 docstring-code-format = true
-
-[tool.pytest]
-# Strict mode enables strict_config, strict_markers, strict_parametrization_ids,
-# and strict_xfail, plus any strictness options future pytest releases add. uv.lock
-# pins pytest, so new options only arrive through a reviewed dependency update.
-strict = true
-minversion = "9.2"
-strict_config = true
-strict_markers = true
-strict_parametrization_ids = true
-strict_xfail = true
-empty_parameter_set_mark = "fail_at_collect"
-collect_imported_tests = false
-required_plugins = [
-    "pytest-random-order",
-    "pytest-cov",
-    "pytest_codeblocks",
-    "pytest-codspeed",
-    "pytest-snapshot",
-]
-addopts = [
-    # show extra test summary info for everything
-    "-ra",
-    # include more verbose output
-    "--verbose",
-    # using pytest-random-order plugin option
-    "--random-order",
-    # isolate test discovery and execution without altering sys.path
-    "--import-mode=importlib",
-]
-testpaths = ["tests"]
-filterwarnings = ["error"]
-python_files = ["test_*.py", "test-*.py", "tests.py", "test.py"]
-
-[tool.coverage.run]
-branch = true
-source = ["crosszip"]
-
-[tool.coverage.report]
-fail_under = 100
-precision = 2
-format = "markdown"
-sort = "-Cover"
-show_missing = true
-skip_empty = true
-
-[tool.mutmut]
-source_paths = ["src/crosszip/"]
-# tests/test_readme.py runs the examples in README.md.
-also_copy = ["README.md"]
-pytest_add_cli_args_test_selection = ["tests/"]
-# Only mutate lines exercised by the test suite so mutmut concentrates on
-# meaningful mutations that the tests should actually catch.
-mutate_only_covered_lines = true
 
 [tool.ty.environment]
 python-version = "3.12"
@@ -179,15 +191,8 @@ respect-type-ignore-comments = false
 strict-equality-semantics = true
 strict-generic-narrowing = true
 
-[tool.pyrefly]
-# See [tool.ty.src].
-project-excludes = ["hextools/"]
-
-[tool.uv]
-required-version = ">=0.13.14"
-
 [tool.unref]
 show-transitive = true
 
-[tool.deptry]
-known_first_party = ["crosszip"]
+[tool.uv]
+required-version = ">=0.13.14"
