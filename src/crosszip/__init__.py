@@ -4,6 +4,6 @@ __all__ = ["__version__", "crosszip"]
 
 from importlib.metadata import version
 
-from .crosszip import crosszip
+from crosszip.crosszip import crosszip
 
 __version__: str = version("crosszip")

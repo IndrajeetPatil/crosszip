@@ -17,7 +17,10 @@ from pytest_codeblocks import CodeBlock, extract_from_file
 README = Path(__file__).parents[1] / "README.md"
 
 # Only Python examples run here: the bash block installs the package.
-EXAMPLES = [block for block in extract_from_file(README) if block.syntax == "python"]
+PYTHON_SYNTAX = "python"
+EXAMPLES = [
+    block for block in extract_from_file(README) if block.syntax == PYTHON_SYNTAX
+]
 
 
 def test_readme_has_python_examples() -> None:
