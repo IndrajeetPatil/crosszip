@@ -14,10 +14,9 @@ and [Free plan](https://codspeed.io/pricing).
 
 ## Run locally
 
-Use Python 3.15 and uv 0.13.14 or newer, matching CI:
+Use Python 3.15 and uv 0.13.17 or newer, matching CI:
 
 ```sh
-uv python install 3.15
 UV_PYTHON=3.15 uv sync --locked --dev
 make benchmark
 ```
@@ -31,7 +30,7 @@ make benchmark
 
 ## CI and reports
 
-The `Benchmarks` workflow installs Python 3.15 with `uv python install`, syncs
+The `Benchmarks` workflow sets `UV_PYTHON=3.15`, syncs
 the locked dependencies, and runs `make benchmark` through `CodSpeedHQ/action`
 in simulation mode. CodSpeed handles baselines, comparisons, profiles, PR
 comments, and performance checks.
