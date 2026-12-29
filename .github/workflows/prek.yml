@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   prek:
-    uses: IndrajeetPatil/workflows/.github/workflows/prek.yml@e173f40102fc292ee5ea5a19a2e89276eb37553c # v4.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/prek.yml@4695d226899770fda577d022f4514acc7a143fd2 # v4.0.1
 
   workflow-audit:
     name: Workflow Audit (zizmor)
